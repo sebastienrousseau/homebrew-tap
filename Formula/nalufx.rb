@@ -8,21 +8,21 @@ class Nalufx < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.23/nalufx-0.0.23-aarch64-apple-darwin.tar.gz"
-      sha256 "b637bcf52ac5d0cb1ec50984cab67e9f739dfd60ed908d81b4024536b9e4af8d"
+      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.24/nalufx-0.0.24-aarch64-apple-darwin.tar.gz"
+      sha256 "5cacdeddfe893eb3bbd78d017a9a9eb5c643e789da72cb926f13265dfcc09f86"
     else
-      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.23/nalufx-0.0.23-x86_64-apple-darwin.tar.gz"
-      sha256 "8dd60c8db14860db49d860c78980edcaf779bce4b89ba601cae03c93056b205f"
+      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.24/nalufx-0.0.24-x86_64-apple-darwin.tar.gz"
+      sha256 "da7eac0276629ff050cbf0e34b33b813c43f5aef953f7c9f21724e9543fcfd49"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.23/nalufx-0.0.23-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "3e15f062eeb7613c2b2dd9d30a00fa3463b9d729595d9a2b851927f645803e7f"
+      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.24/nalufx-0.0.24-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "f5377a2fce1cec0c4978a89e4fbb54c876b00e1a6d036f810c53e57d2a5dca78"
     else
-      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.23/nalufx-0.0.23-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "350d7aad943a4ceb306bb431d86b2da48eb6aaafb9982979682e410dc250fa25"
+      url "https://github.com/sebastienrousseau/nalufx/releases/download/v0.0.24/nalufx-0.0.24-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "caead5e430f332ccfba6cebd3ff8186c3e5ec7de7498b3ed40a4d1dbe14c7a65"
     end
   end
 
