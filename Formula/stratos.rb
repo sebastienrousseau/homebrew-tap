@@ -17,23 +17,23 @@ class Stratos < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.23/stratos-darwin-arm64"
-      sha256 "38985bf06e5bb50afae27fc740261bd7af2117809bd4dc8e1f6ad47dbb99d79f"
+      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.24/stratos-darwin-arm64"
+      sha256 "c7541ffd56fa5f6066b046f0b0218c27ffc7840882d8c732dc92f462926a1073"
     end
     on_intel do
-      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.23/stratos-darwin-x64"
-      sha256 "4a2c806119234dbd25e62a559ca1749e42431cfc021bf14994cb3762dcd2208b"
+      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.24/stratos-darwin-x64"
+      sha256 "22602b9398f77b07182bd907e34c0592b593a35858d31cf8950afc86c1e6178f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.23/stratos-linux-arm64"
-      sha256 "ca3c8b1dcc4786d0a0770d677dc2a175626ea8fe87ac2aef8a9f623168be1123"
+      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.24/stratos-linux-arm64"
+      sha256 "9d1917898b4ef75f131992e40926e6ed8594fc404698c6baeb011e1e60da6f28"
     end
     on_intel do
-      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.23/stratos-linux-x64"
-      sha256 "d56bd45f5377235e441badb989c72a46c21b91cb93bb30db473d6fc270cc3762"
+      url "https://github.com/sebastienrousseau/stratos/releases/download/v0.0.24/stratos-linux-x64"
+      sha256 "f27660e005055ad592cefa577aa430ed9f8d6b259f48098aab0727e96e7e3329"
     end
   end
 
@@ -44,6 +44,6 @@ class Stratos < Formula
   end
 
   test do
-    assert_match "stratos v0.0.23", shell_output("#{bin}/stratos version")
+    assert_match "stratos v0.0.24", shell_output("#{bin}/stratos version")
   end
 end
