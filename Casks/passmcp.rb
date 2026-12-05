@@ -4,25 +4,25 @@ cask "passmcp" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "passmcp"], chdir: "."
   end
 
-  version "0.0.10"
+  version "0.0.11"
 
   on_macos do
     on_arm do
-      sha256 "ef3ebcbb3d55a2bfd18d1a7a0db75a9763c755c2de92aaca72306d1e47e2129a"
+      sha256 "809e5baee99c828561d035f9b0599bfb0b980d39b0a0b72901b23d363270df68"
       url "https://github.com/sebastienrousseau/passmcp/releases/download/v#{version}/passmcp_Darwin_arm64.tar.gz"
     end
     on_intel do
-      sha256 "d1aa58cf565126172a5bb2e00bb19b93083b08986bf98600638863e3aceadb37"
+      sha256 "f64234c6ff8faacf322a89ce26465fde476e604b463d85d55aebef4f176794fd"
       url "https://github.com/sebastienrousseau/passmcp/releases/download/v#{version}/passmcp_Darwin_x86_64.tar.gz"
     end
   end
   on_linux do
     on_arm do
-      sha256 "6eb4cdffc5a72f06008454d24518cd127d460ef9831e2e3910e8646718198bfd"
+      sha256 "e70749d07727a6bda0b889efccfb33fa676e2461487e02ae18cbfa01f618b263"
       url "https://github.com/sebastienrousseau/passmcp/releases/download/v#{version}/passmcp_Linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "fd9d112681dbf26b2a3a77f7a8a10dc88924363a9c0a168547176da43d1977cf"
+      sha256 "9a05f9a36675db3ace976a60902bbc4b3e8a0ae4271ee1a0557fac2493e4f61f"
       url "https://github.com/sebastienrousseau/passmcp/releases/download/v#{version}/passmcp_Linux_x86_64.tar.gz"
     end
   end
