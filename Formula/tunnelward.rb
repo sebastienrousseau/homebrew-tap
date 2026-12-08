@@ -35,7 +35,7 @@ class Tunnelward < Formula
   def install
     bin.install "tunnelward"
     (man1/"tunnelward.1").write Utils.safe_popen_read(bin/"tunnelward", "man")
-    generate_completions_from_executable(bin/"tunnelward", "completions", shells: [:bash, :zsh, :fish])
+    generate_completions_from_executable(bin/"tunnelward", "completions")
   end
 
   test do
