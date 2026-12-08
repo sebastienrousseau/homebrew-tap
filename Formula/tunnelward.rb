@@ -14,21 +14,21 @@ class Tunnelward < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.30/tunnelward-0.0.30-aarch64-apple-darwin.tar.gz"
-      sha256 "e6ef7bdc4e6a5338e7bb76a1cff9048ae4665198a56048788f47651abbbcc1c6"
+      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.31/tunnelward-0.0.31-aarch64-apple-darwin.tar.gz"
+      sha256 "f4f61c131871cfc6ca69308e9b88aa93656245c78f86d915bbfd42f949e83f0d"
     else
-      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.30/tunnelward-0.0.30-x86_64-apple-darwin.tar.gz"
-      sha256 "d0ce1c6f2a04c082ad1722276386982ba337ca1b3bd008e42d66cc69eef2f83e"
+      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.31/tunnelward-0.0.31-x86_64-apple-darwin.tar.gz"
+      sha256 "b1460e4f592cca7cf82c789a1c07dd111fb1fac349b555828298badb08a68c4b"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.30/tunnelward-0.0.30-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "1de988dfee036f7b26626e1d36fc880081cd16226e8755b9b26727ea2deade16"
+      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.31/tunnelward-0.0.31-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "7eba0d2a58bb3aa2ee7a2b6fd4190dd31b05e59621d60e21632e38a00cdcbc08"
     else
-      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.30/tunnelward-0.0.30-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a15e07f5f6f88eb7b7912f4ec6fc76903980f7413cb137acdda5ff80f2519f5a"
+      url "https://github.com/sebastienrousseau/tunnelward/releases/download/v0.0.31/tunnelward-0.0.31-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "38a395627fc1a17e85019ff13b4e9e4a183770caaf01f8b3b5c34c8e819ee64b"
     end
   end
 
