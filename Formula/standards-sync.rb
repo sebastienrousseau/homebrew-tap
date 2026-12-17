@@ -3,8 +3,8 @@ class StandardsSync < Formula
 
   desc "Keep the code standards in sync without losing edits"
   homepage "https://github.com/sebastienrousseau/standards"
-  url "https://github.com/sebastienrousseau/standards/releases/download/v0.0.16/standards-sync-0.0.16-unix.tar.gz"
-  sha256 "10a6b96fdcd3a043aaa11c73dc685a306688c916cae0099961b3609efeb5b856"
+  url "https://github.com/sebastienrousseau/standards/releases/download/v0.0.23/standards-sync-0.0.23-unix.tar.gz"
+  sha256 "e4381d3bddd5adb4c078e2f0d533226c8d2dcbbbb8ead657a659abe085ef1868"
   license any_of: ["Apache-2.0", "MIT"]
 
   depends_on "python@3.15"
