@@ -1,9 +1,9 @@
 # This file is maintained by .github/workflows/bump-draft.yml.
 cask "draftlib" do
-  version "0.0.62"
+  version "0.0.63"
 
   on_macos do
-    sha256 "0b10726a2948ab03ec604fc16635491f9b7a329495530a4999083b7847c98b5f"
+    sha256 "6c320396e36b77433fb1c83051fe23dd530d719ece0df9fe1dc4e44957f3ab13"
 
     url "https://github.com/sebastienrousseau/draft/releases/download/v#{version}/draft_#{version}_universal.pkg"
   end
@@ -14,11 +14,11 @@ cask "draftlib" do
   end
   on_linux do
     on_arm do
-      sha256 "e8cfc4e8e1a1dc20b5fcc475db551cb3c9fecd186b2a9558e302fe42f7f3b7ea"
+      sha256 "de396218471eba457233990be6192a1d3dda5c1bba4c897c624150e5bae5ee2b"
       url "https://github.com/sebastienrousseau/draft/releases/download/v#{version}/draft_#{version}_linux_arm64.tar.gz"
     end
     on_intel do
-      sha256 "8af2cfbc52d2ea81ab3269af4eea363af739dbe688019db18eef4a0cdaa36f46"
+      sha256 "97177ed875cad5c841dc4f3edcc5c148fb84468b2b8f0f49b41fbe9468f74da2"
       url "https://github.com/sebastienrousseau/draft/releases/download/v#{version}/draft_#{version}_linux_amd64.tar.gz"
     end
   end
