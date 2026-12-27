@@ -1,5 +1,5 @@
 # This file is maintained by .github/workflows/bump-draft.yml.
-cask "draft" do
+cask "draftlib" do
   version "0.0.62"
 
   on_macos do
