@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 name: bump-draft
 
-# Keeps Casks/draft.rb in sync with the latest github.com/sebastienrousseau/draft
+# Keeps Casks/draftlib.rb in sync with the latest github.com/sebastienrousseau/draft
 # release. Polls daily (no cross-repo token needed); can also be run on demand or
 # triggered instantly by a repository_dispatch of type "draft-release".
 on:
@@ -52,7 +52,7 @@ jobs:
           repo="sebastienrousseau/draft"
           tag="$(gh release view --repo "$repo" --json tagName -q .tagName)"
           ver="${tag#v}"
-          cur="$(sed -n 's/.*version "\([^"]*\)".*/\1/p' Casks/draft.rb | head -1)"
+          cur="$(sed -n 's/.*version "\([^"]*\)".*/\1/p' Casks/draftlib.rb | head -1)"
           echo "Checking draft cask: $cur -> $ver"
           gh release download "$tag" --repo "$repo" --pattern checksums.txt --dir "$RUNNER_TEMP" --clobber
           sum() { awk -v f="draft_${ver}_$1" '$2==f{print $1}' "$RUNNER_TEMP/checksums.txt"; }
@@ -68,7 +68,7 @@ jobs:
           ver = os.environ["VER"]
           shas = {"universal.pkg": os.environ["PKG"], "linux_arm64.tar.gz": os.environ["LA"],
                   "linux_amd64.tar.gz": os.environ["LI"]}
-          path = "Casks/draft.rb"
+          path = "Casks/draftlib.rb"
           lines = open(path).readlines()
           out = []
           for index, line in enumerate(lines):
@@ -86,8 +86,8 @@ jobs:
               out.append(line)
           open(path, "w").writelines(out)
           PY
-          if git diff --quiet -- Casks/draft.rb; then
-            echo "Casks/draft.rb is already correct for $ver; nothing to do."
+          if git diff --quiet -- Casks/draftlib.rb; then
+            echo "Casks/draftlib.rb is already correct for $ver; nothing to do."
             exit 0
           fi
           branch="automation/draft-v${ver}"
