@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+name: land-bump
+
+# Validates the pull request a bump workflow opened, then merges it.
+#
+# GitHub holds the pull_request runs of a pull request opened with
+# GITHUB_TOKEN until a person approves them. The bumpers merged at once, so
+# validate failed without starting a job and no bump was ever tested.
+# Calling it here needs no approval. If it fails, the pull request stays open.
+on:
+  workflow_call:
+    inputs:
+      branch:
+        description: Branch of the pull request to land.
+        type: string
+        required: true
+      sha:
+        description: The commit to validate, and the only one to merge.
+        type: string
+        required: true
+      base:
+        description: The commit the bump was made from.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+    with:
+      ref: ${{ inputs.sha }}
+      base: ${{ inputs.base }}
+
+  merge:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the validated commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ inputs.branch }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          title="$(gh pr view "$BRANCH" --json title,number --jq '"\(.title) (#\(.number))"')"
+          # Both are given so that the branch's "[skip ci]" stays off main.
+          gh pr merge "$BRANCH" --squash --delete-branch --match-head-commit "$SHA" \
+            --subject "$title" --body "Validated by the run that opened it."

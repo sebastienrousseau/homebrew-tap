@@ -19,6 +19,11 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-latest
+    # Set only when a pull request was opened.
+    outputs:
+      branch: ${{ steps.bump.outputs.branch }}
+      sha: ${{ steps.bump.outputs.sha }}
+      base: ${{ steps.bump.outputs.base }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -39,6 +44,7 @@ jobs:
           git config commit.gpgsign true
 
       - name: Bump draft cask to the latest release
+        id: bump
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,14 +91,29 @@ jobs:
             exit 0
           fi
           branch="automation/draft-v${ver}"
-          if gh pr list --head "$branch" --state open --json number --jq 'length > 0' | grep -q true; then
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq 'length > 0')" = true ]; then
             echo "An updater pull request for $ver is already open."
             exit 0
           fi
+          base="$(git rev-parse HEAD)"
           git switch -c "$branch"
-          git commit -am "draft: bump to $ver"
+          git commit -am "draft: bump to $ver" \
+            -m "[skip ci]: land-bump.yml validates this commit."
           git push --set-upstream origin "$branch"
-          pr="$(gh pr create --base main --head "$branch" \
+          gh pr create --base main --head "$branch" \
             --title "draft: bump to $ver" \
-            --body "Automated cask update for draft v$ver.")"
-          gh pr merge "$pr" --squash --delete-branch
+            --body "Automated cask update for draft v$ver."
+          {
+            echo "branch=$branch"
+            echo "sha=$(git rev-parse HEAD)"
+            echo "base=$base"
+          } >> "$GITHUB_OUTPUT"
+
+  land:
+    needs: bump
+    if: needs.bump.outputs.sha != ''
+    uses: ./.github/workflows/land-bump.yml
+    with:
+      branch: ${{ needs.bump.outputs.branch }}
+      sha: ${{ needs.bump.outputs.sha }}
+      base: ${{ needs.bump.outputs.base }}

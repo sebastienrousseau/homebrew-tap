@@ -9,6 +9,26 @@ on:
       - "Casks/**"
       - ".github/workflows/validate.yml"
   workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit to validate; the event's own by default.
+        type: string
+        default: ""
+      base:
+        description: Validate what changed since this commit; everything by default.
+        type: string
+        default: ""
+  # land-bump.yml calls this for the pull requests the bumpers open.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to validate; the event's own by default.
+        type: string
+        default: ""
+      base:
+        description: Validate what changed since this commit; everything by default.
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -20,9 +40,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          ref: ${{ inputs.ref }}
       - name: Validate changed packages
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ inputs.base || github.event.pull_request.base.sha || github.event.before }}
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
           set -euo pipefail
