@@ -14,8 +14,8 @@
 class Dot < Formula
   desc "Declarative dotfiles CLI for macOS, Linux, WSL, and PowerShell"
   homepage "https://github.com/sebastienrousseau/dotfiles"
-  url "https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.581/dot-0.2.581.tar.gz"
-  sha256 "efdc5418a66843cccd20f8eb3d5ea752b22308b6d97d2fe8762efec5bc9e07eb"
+  url "https://github.com/sebastienrousseau/dotfiles/releases/download/v0.2.583/dot-0.2.583.tar.gz"
+  sha256 "585cbd39e490ac712042a729b466472f1d32ea32a605aa604ced8e0148992f78"
   license any_of: ["Apache-2.0", "MIT"]
 
   depends_on "bash" => :build
